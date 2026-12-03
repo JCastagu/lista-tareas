@@ -68,3 +68,28 @@ function renderizarTareas() {
         listaTareas.appendChild(item);
     }
 }
+
+formulario.addEventListener('submit', function (evento) {
+    evento.preventDefault(); // evita que la página se recargue al enviar el formulario
+
+    const textoLimpio = entradaTarea.value.trim();
+    if (textoLimpio === '') {
+        mensajeError.textContent = 'Escribe una tarea antes de agregar.';
+        return;
+    }
+
+    mensajeError.textContent = '';
+    tareas.push({
+        texto: textoLimpio,
+        completada: false
+    });
+
+    entradaTarea.value = '';
+    entradaTarea.focus();
+
+    renderizarTareas();
+    actualizarResumen();
+});
+
+renderizarTareas();
+actualizarResumen();
