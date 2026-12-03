@@ -87,3 +87,67 @@ h1 {
     color: #dc2626;
 }
 /* --- Fin formulario --- */
+
+.lista-tareas {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.tarea {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 12px;
+    background-color: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+}
+
+.tarea-texto {
+    flex: 1;
+    font-size: 14px;
+    word-break: break-word;
+}
+
+.tarea-acciones {
+    display: flex;
+    gap: 6px;
+}
+
+.boton-completar {
+    padding: 6px 10px;
+    font-size: 13px;
+    background-color: #16a34a;
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.boton-completar:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.boton-eliminar {
+    padding: 6px 10px;
+    font-size: 13px;
+    background-color: #dc2626;
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.completada {
+    background-color: #dcfce7;
+    border-color: #86efac;
+}
+
+.completada .tarea-texto {
+    text-decoration: line-through;
+    color: #6b7280;
+}
