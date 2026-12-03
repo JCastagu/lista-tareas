@@ -18,3 +18,53 @@ function actualizarResumen() {
     barraProgreso.style.width = `${valorPorcentaje}%`;
     porcentaje.textContent = `${valorPorcentaje}% completado`;
 }
+
+function renderizarTareas() {
+    listaTareas.textContent = ''; // limpia la lista para que no se duplique al redibujar
+
+    for (let i = 0; i < tareas.length; i++) {
+        const tarea = tareas[i];
+
+        const item = document.createElement('li');
+        item.classList.add('tarea');
+        if (tarea.completada) {
+            item.classList.add('completada');
+        }
+
+        const texto = document.createElement('span');
+        texto.classList.add('tarea-texto');
+        texto.textContent = tarea.texto;
+
+        const acciones = document.createElement('div');
+        acciones.classList.add('tarea-acciones');
+
+        const botonCompletar = document.createElement('button');
+        botonCompletar.type = 'button';
+        botonCompletar.classList.add('boton-completar');
+        botonCompletar.textContent = 'Completar';
+        botonCompletar.disabled = tarea.completada;
+        botonCompletar.addEventListener('click', function () {
+            tarea.completada = true;
+            renderizarTareas();
+            actualizarResumen();
+        });
+
+        const botonEliminar = document.createElement('button');
+        botonEliminar.type = 'button';
+        botonEliminar.classList.add('boton-eliminar');
+        botonEliminar.textContent = 'Eliminar';
+        botonEliminar.addEventListener('click', function () {
+            tareas.splice(i, 1);
+            renderizarTareas();
+            actualizarResumen();
+        });
+
+        acciones.appendChild(botonCompletar);
+        acciones.appendChild(botonEliminar);
+
+        item.appendChild(texto);
+        item.appendChild(acciones);
+
+        listaTareas.appendChild(item);
+    }
+}
