@@ -22,6 +22,14 @@ function actualizarResumen() {
 function renderizarTareas() {
     listaTareas.textContent = ''; // limpia la lista para que no se duplique al redibujar
 
+    if (tareas.length === 0) {
+        const vacio = document.createElement('li');
+        vacio.classList.add('tarea');
+        vacio.textContent = 'No hay tareas registradas';
+        listaTareas.appendChild(vacio);
+        return;
+    }
+
     for (let i = 0; i < tareas.length; i++) {
         const tarea = tareas[i];
 
@@ -41,10 +49,9 @@ function renderizarTareas() {
         const botonCompletar = document.createElement('button');
         botonCompletar.type = 'button';
         botonCompletar.classList.add('boton-completar');
-        botonCompletar.textContent = 'Completar';
-        botonCompletar.disabled = tarea.completada;
+        botonCompletar.textContent = tarea.completada ? 'Desmarcar' : 'Completar';
         botonCompletar.addEventListener('click', function () {
-            tarea.completada = true;
+            tarea.completada = !tarea.completada; // alterna entre completada y pendiente
             renderizarTareas();
             actualizarResumen();
         });
