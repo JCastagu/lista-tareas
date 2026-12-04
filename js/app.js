@@ -1,3 +1,4 @@
+// Elementos del HTML que vamos a manipular
 const formulario = document.querySelector('#formulario');
 const entradaTarea = document.querySelector('#entrada-tarea');
 const mensajeError = document.querySelector('#mensaje-error');
@@ -6,8 +7,10 @@ const contadores = document.querySelector('#contadores');
 const barraProgreso = document.querySelector('#barra-progreso');
 const porcentaje = document.querySelector('#porcentaje');
 
+// Arreglo donde se guardan las tareas
 let tareas = [];
 
+// Calcula totales y actualiza texto y barra de progreso
 function actualizarResumen() {
     const total = tareas.length;
     const completadas = tareas.filter((tarea) => tarea.completada).length;
@@ -19,8 +22,9 @@ function actualizarResumen() {
     porcentaje.textContent = `${valorPorcentaje}% completado`;
 }
 
+// Dibuja la lista de tareas y crea botones de completar y eliminar
 function renderizarTareas() {
-    listaTareas.textContent = ''; // limpia la lista para que no se duplique al redibujar
+    listaTareas.textContent = '';
 
     if (tareas.length === 0) {
         const vacio = document.createElement('li');
@@ -46,16 +50,18 @@ function renderizarTareas() {
         const acciones = document.createElement('div');
         acciones.classList.add('tarea-acciones');
 
+        // Marca o desmarca la tarea como completada
         const botonCompletar = document.createElement('button');
         botonCompletar.type = 'button';
         botonCompletar.classList.add('boton-completar');
         botonCompletar.textContent = tarea.completada ? 'Desmarcar' : 'Completar';
         botonCompletar.addEventListener('click', function () {
-            tarea.completada = !tarea.completada; // alterna entre completada y pendiente
+            tarea.completada = !tarea.completada;
             renderizarTareas();
             actualizarResumen();
         });
 
+        // Borra la tarea de la lista
         const botonEliminar = document.createElement('button');
         botonEliminar.type = 'button';
         botonEliminar.classList.add('boton-eliminar');
@@ -76,8 +82,9 @@ function renderizarTareas() {
     }
 }
 
+// Valida el texto y agrega una nueva tarea al enviar el formulario
 formulario.addEventListener('submit', function (evento) {
-    evento.preventDefault(); // evita que la página se recargue al enviar el formulario
+    evento.preventDefault();
 
     const textoLimpio = entradaTarea.value.trim();
     if (textoLimpio === '') {
@@ -98,5 +105,6 @@ formulario.addEventListener('submit', function (evento) {
     actualizarResumen();
 });
 
+// Muestra la lista y el resumen inicial al cargar
 renderizarTareas();
 actualizarResumen();
